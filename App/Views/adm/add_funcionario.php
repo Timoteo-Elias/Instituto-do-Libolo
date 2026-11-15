@@ -2,11 +2,15 @@
     include_once(__DIR__ . '/../resource/auth.php');
     require_once __DIR__ . '/../../Controller/UsuarioController.php';
     require_once __DIR__ . '/../../Model/DAO/UsuarioDAO.php';
+    require_once __DIR__ . '/../../Model/DAO/FuncionarioDao.php';
     require_once __DIR__ . '/../../Model/Usuario.php';
     use Model\Usuario;
     $usuarioDao = new UsuarioDao(); 
     $UsuarioController = new UsuarioController($usuarioDao );
     $usuario = $UsuarioController->index(); 
+
+    $funcionarioDao = new FuncionarioDao();
+    $proximoCodigo = $funcionarioDao->getCod();
 
     if (session_status() === PHP_SESSION_NONE) {
         session_start();
@@ -41,7 +45,7 @@
                                 <div class="row mb-3">
                                     <div class="col-md-2 mb-2">
                                         <label class="form-label fw-bold">Código</label>
-                                        <input type="text" name="codigo" class="form-control " placeholder="FU-0001" disabled>
+                                        <input type="text" name="codigo" class="form-control " value="<?= htmlspecialchars($proximoCodigo); ?>" readonly>
                                     </div>
                                     <div class="col-md-10 mb-2">
                                         <label class="form-label fw-bold">Nome Completo *</label>
