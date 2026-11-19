@@ -45,7 +45,7 @@
                                 <div class="row mb-3">
                                     <div class="col-md-2 mb-2">
                                         <label class="form-label fw-bold">Código</label>
-                                        <input type="text" name="codigo" class="form-control " value="<?= htmlspecialchars($proximoCodigo); ?>" readonly>
+                                        <input type="text" name="codigo" class="form-control " value="<?= FuncionarioDao::getCod() ?>" disabled>
                                     </div>
                                     <div class="col-md-10 mb-2">
                                         <label class="form-label fw-bold">Nome Completo *</label>

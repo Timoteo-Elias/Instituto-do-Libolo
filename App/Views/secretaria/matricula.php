@@ -1,10 +1,20 @@
-<?php 
+<?php
+    include_once(__DIR__ . '/../resource/auth.php');
+    require_once __DIR__ . '/../../Controller/MatriculaController.php';
+    require_once __DIR__ . '/../../Model/DAO/MatriculaDao.php';
+    require_once __DIR__ . '/../../Model/Matricula.php';
+
+
+    $matriculaDao = new MatriculaDao(); 
+    $matriculaController = new MatriculaController($matriculaDao);
+    $matricula = $matriculaController->index();
+    
     if (session_status() === PHP_SESSION_NONE) {
         session_start();
     }
 ?>
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-br">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -12,7 +22,7 @@
     <link rel="stylesheet" href="../../../Public/bootstrap-icons/font/bootstrap-icons.min.css">
     <link rel="stylesheet" href="../../../Public/CSS/style.css">
     <link rel="stylesheet" href="../../../Public/JS/action.js">
-    <title>Cadastro de Funcionário</title>
+    <title>Estudantes</title>
 </head>
 <body>
     <section class="wrapper">
@@ -20,102 +30,107 @@
 
         <div class="section" style="">
             <?php include_once '../resource/header.php'?>
-            <div class="container p-2 body">
-                <div class="mt-2" style="overflow-y: auto; max-height: 500px;">
-                    <div class="card shadow-sm">
-                        <div class="card-header bg-dark text-white">
-                            <h4 class="mb-0">Cadastramento do Estudante </h4>
+            <div class="container p-4 body">
+                <div class="rounded shadow p-2 card-adm" style="background:azure;">
+                    <div class="d-flex">
+                        <div>
+                            <h1 class="text-danger  me-3"><i class="bi bi-mortarboard-fill"></i></h1>
                         </div>
-                        <div class="card-body">
-                            <form action="../../CPU/CPU_User.php" method="POST" enctype="multipart/form-data" >
-                                <h6 class="bg-secondary form-label fw-bold p-1 text-white text-center">Dados pessoais</h6>
-                                <div class="row mb-3">
-                                    <div class="col-md-2 mb-2">
-                                        <label class="form-label fw-bold">Código</label>
-                                        <input type="text" name="codigo" class="form-control " placeholder="F001" disabled>
-                                    </div>
-                                    <div class="col-md-10 mb-2">
-                                        <label class="form-label fw-bold">Nome Completo *</label>
-                                        <input type="text" name="nome" class="form-control" placeholder="Ex: Jose Augusto" required>
-                                    </div>
-                                    <div class="col-md-4 mb-2">
-                                        <label class="form-label fw-bold">BI *</label>
-                                        <input type="text" name="bi" class="form-control" placeholder="joseaugusto@gmail.com" required>
-                                    </div>
-                                    <div class="col-md-4 mb-2">
-                                        <label class="form-label fw-bold">Gênero *</label>
-                                        <select name="perfil" class="form-select" required>
-                                            <option value="">Selecione o gênero</option>
-                                            <option value="Masculino">Masculino</option>
-                                            <option value="Femenino">Feminino</option>
-                                        </select>
-                                    </div>
-                                    <div class="col-md-4 mb-2">
-                                        <label class="form-label fw-bold">Data de Nascimento *</label>
-                                        <input type="date" name="data_nascimento" class="form-control" placeholder="joseaugusto@gmail.com" required>
-                                    </div>
-                                    <div class="col-md-4 mb-2">
-                                        <label class="form-label fw-bold">Natural da Província de: *</label>
-                                        <input type="text" name="provincia" class="form-control" placeholder="Luanda" required>
-                                    </div>
-                                    <div class="col-md-4 mb-2">
-                                        <label class="form-label fw-bold">Município: *</label>
-                                        <input type="text" name="municipio" class="form-control" placeholder="Cacuaco" required>
-                                    </div>
-                                    <div class="col-md-4 mb-2">
-                                        <label class="form-label fw-bold">Residente em:*</label>
-                                        <input type="text" name="residencia" class="form-control" placeholder="Kikolo" required>
-                                    </div>
-                                    <div class="col-md-6 mb-2">
-                                        <label class="form-label fw-bold">Nome do Pai*</label>
-                                        <input type="text" name="nome_pai" class="form-control" placeholder="Patricio Domingos Guedes" required>
-                                    </div>
-                                    <div class="col-md-6 mb-2">
-                                        <label class="form-label fw-bold">Nome da Mãe:*</label>
-                                        <input type="text" name="nome_mae" class="form-control" placeholder="Marcelina Americo" required>
-                                    </div>
-                                </div>
-                                <h6 class="bg-secondary form-label fw-bold p-1 text-white text-center">Dados Acadêmicos</h6>
-                                <div class="row mb-3">  
-                                    <div class="col-md-6 mb-2">
-                                        <label class="form-label fw-bold">Curso *</label>
-                                        <input type="text" name="curso" class="form-control" placeholder="Formação do usuário" required>
-                                    </div>
-                                    <div class="col-md-6 mb-2">
-                                        <label class="form-label fw-bold">Período *</label>
-                                        <input type="text" name="periodo" class="form-control" placeholder="Nível de formação do usuário" required>
-                                    </div>
-
-                                </div>
-                                <h6 class="bg-secondary form-label fw-bold p-1 text-white text-center">Contactos</h6>
-                                <div class="row mb-3">  
-                                    <div class="col-md-6 mb-2">
-                                        <label class="form-label fw-bold">Número de Telefone*</label>
-                                        <input type="text" name="telefone" class="form-control" placeholder="Função do funcionário" required>
-                                    </div>
-                                    <div class="col-md-6 mb-2">
-                                        <label class="form-label fw-bold">Correio Electrónico*</label>
-                                        <input type="email" name="email" class="form-control" placeholder="joseaugusto@gmail.com" required>
-                                    </div>
-                                </div>
-                                <h6 class="bg-secondary form-label fw-bold p-1 text-white text-center">Perfil de Acesso</h6>
-                                <div class="row mb-3">
-                                    <div class="col-md-6 mb-2">
-                                        <label class="form-label fw-bold">Fotografia tipo Passe *</label>
-                                        <input type="file" name="foto_perfil" class="form-control">
-                                    </div>
-                                    <div class="col-md-6 mb-2">
-                                        <label class="form-label fw-bold">Senha *</label>
-                                        <input type="password" name="senha" class="form-control" placeholder="******" required>
-                                    </div>
-                                </div>
-
-                                <div class="d-flex justify-content-end gap-2">
-                                    <button type="submit" name="" class="btn btn-sm btn-success"> Matricular</button>
+                        <div>
+                            <h5 class="text-primary fw-bolder mt-2">Bem Vindo, Secretário/a</h5>
+                            <small class="mt-0 pt-0 text-secondary" style="font-size:12px"><?php echo isset($_SESSION['usuario_logged']['nome']) ? htmlspecialchars($_SESSION['usuario_logged']['nome']) : 'Not Found'; ?></small>
+                        </div>
+                    </div>
+                    
+                </div>
+                <div>
+                    <?php if (isset($_SESSION['sucesso'])): ?>
+                        <div class="alert alert-success alert-dismissible fade show mt-3" role="alert">
+                            <strong>✓ Sucesso!</strong> <?= $_SESSION['sucesso']; ?>
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                        <?php 
+                        unset($_SESSION['sucesso']); 
+                        ?>
+                    <?php endif; ?>
+                    <?php if (isset($_SESSION['erro'])): ?>
+                        <div class="alert alert-danger alert-dismissible fade show mt-3" role="alert">
+                            <strong>✗ Erro!</strong> <?= $_SESSION['erro']; ?>
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                        <?php 
+                        unset($_SESSION['erro']); 
+                        ?>
+                    <?php endif; ?>
+                    <?php if (isset($_SESSION['delete'])): ?>
+                        <div class="alert alert-warning alert-dismissible fade show mt-3" role="alert">
+                            <strong>✓ Sucesso!</strong> <?= $_SESSION['delete']; ?>
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                        <?php 
+                        unset($_SESSION['delete']); 
+                        ?>
+                    <?php endif; ?>
+                    <?php if (isset($_SESSION['atualizado'])): ?>
+                        <div class="alert alert-primary alert-dismissible fade show mt-3" role="alert">
+                            <strong>✓ Sucesso!</strong> <?= $_SESSION['atualizado']; ?>
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                        <?php 
+                        unset($_SESSION['atualizado']); 
+                        ?>
+                    <?php endif; ?>
+                </div>
+                <div class="mt-4">
+                    <div class="row">
+                        <div class="col-sm-12 col-md-4 col-lg-3 mb-3">
+                            <h4 class="text-primary" >Matriculas: 26/27</h4>
+                        </div>
+                        <div class="col-sm-12 col-md-6 col-lg-6 mb-3">
+                            <form action="" method="POST" class="w-100">
+                                <div class="input-group">
+                                    <input type="text" class="form-control" placeholder="Buscar Funcionário pelo Nome, Nif ou Codigo" aria-label="Username" aria-describedby="basic-addon1">
+                                    <button class="btn btn-primary" type="submit"><i class="bi bi-search"></i></button>
                                 </div>
                             </form>
                         </div>
+                        <div class="col-sm-12 col-md-3 col-lg-3 text-end mb-3">
+                            <a href="nova_matricula.php" class="btn btn-sm btn-primary"><i class="bi bi-plus-circle"></i> Nova Matricula</a>
+                            <button class="btn btn-sm btn-dark" data-bs-toggle="modal" data-bs-target="#exampleModal"><i class="bi bi-printer-fill"></i> Imprimir</button>
+                        </div>
                     </div>
+                </div>
+
+                <div class="table-responsive mt-2">
+                    <table class="table align-middle table-sm table-striped table-hover">
+                        <thead class="table-dark">
+                            <tr>
+                                <th scope="col">Estudante</th>
+                                <th scope="col">Curso</th>
+                                <th scope="col">Turma</th>
+                                <th scope="col">Tipo de Matricula</th>
+                                <th scope="col">Nivel</th>
+                                <th scope="col">Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <?php foreach($matricula as $trim){ ?>
+                            <tr class="fs-6">
+                                <td><?= htmlspecialchars($trim['estudante'])?></td>
+                                <td><?= htmlspecialchars($trim['curso'])?></td>
+                                <td><?= htmlspecialchars($trim['turma'])?></td>
+                                <td><?= htmlspecialchars($trim['tipo'])?></td>
+                                <td><?= htmlspecialchars($trim['nivel'])?></td>
+                                <td><?= htmlspecialchars($trim['lectivo'])?></td>
+                                <td>
+                                    <button class="btn btn-sm btn-outline-primary"><i class="bi bi-pencil"></i></button>
+                                    <button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
+                                    <button class="btn btn-sm btn-outline-success"><i class="bi bi-eye"></i></button>
+                                </td>
+                            </tr>
+                            <?php } ?>
+                        </tbody>
+                    </table>
                 </div>
             </div>
         </div>
