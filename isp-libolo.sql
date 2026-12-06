@@ -1,11 +1,11 @@
 -- phpMyAdmin SQL Dump
--- version 5.2.1deb3
+-- version 5.2.3
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost:3306
--- Tempo de geração: 14-Nov-2026 às 08:57
--- Versão do servidor: 8.0.46-0ubuntu0.24.04.4
--- versão do PHP: 8.4.27
+-- Tempo de geração: 06-Dez-2026 às 23:14
+-- Versão do servidor: 8.0.30
+-- versão do PHP: 8.1.10
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -18,7 +18,7 @@ SET time_zone = "+00:00";
 /*!40101 SET NAMES utf8mb4 */;
 
 --
--- Banco de dados: `isp-libolo`
+-- Base de dados: `isp-libolo`
 --
 
 -- --------------------------------------------------------
@@ -43,6 +43,35 @@ INSERT INTO `curso` (`id_curso`, `nome`, `codigo`, `coordenador`, `duracao`) VAL
 (1, 'Direito', 'CU-0001', 1, 5),
 (2, 'Gestão Empresarial', 'CU-0002', 1, 4),
 (3, 'Comunicação Social', 'CU-0003', 1, 4);
+
+-- --------------------------------------------------------
+
+--
+-- Estrutura da tabela `estudante`
+--
+
+CREATE TABLE `estudante` (
+  `id_estudante` int NOT NULL,
+  `processo` varchar(20) COLLATE utf8mb3_unicode_ci NOT NULL,
+  `nome` varchar(100) COLLATE utf8mb3_unicode_ci NOT NULL,
+  `bi` varchar(14) COLLATE utf8mb3_unicode_ci NOT NULL,
+  `genero` enum('Masculino','Femenino') COLLATE utf8mb3_unicode_ci NOT NULL,
+  `data_nascimento` date NOT NULL,
+  `nome_pai` varchar(100) COLLATE utf8mb3_unicode_ci NOT NULL,
+  `nome_mae` varchar(100) COLLATE utf8mb3_unicode_ci NOT NULL,
+  `email` varchar(100) COLLATE utf8mb3_unicode_ci NOT NULL,
+  `telefone` varchar(15) COLLATE utf8mb3_unicode_ci NOT NULL,
+  `id_user` int DEFAULT NULL,
+  `data_cadastro` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
+
+--
+-- Extraindo dados da tabela `estudante`
+--
+
+INSERT INTO `estudante` (`id_estudante`, `processo`, `nome`, `bi`, `genero`, `data_nascimento`, `nome_pai`, `nome_mae`, `email`, `telefone`, `id_user`, `data_cadastro`) VALUES
+(1, '', 'Timóteo Elias Armando', '005904505bo033', 'Masculino', '2026-07-17', 'telmo', 'guida', 'atimoteoelias@gmail.com', '941297933', NULL, '2026-11-17 08:22:00'),
+(2, '00001', 'Timóteo Elias Armando', '003456798la056', 'Masculino', '1998-02-25', 'Timóteo Elias Armando', 'Timóteo Elias Armando', 'atimoteoelias@gmail.com', '941297933', NULL, '2026-11-17 08:25:29');
 
 -- --------------------------------------------------------
 
@@ -101,6 +130,72 @@ INSERT INTO `funcionario` (`id_funcionario`, `codigo`, `nome`, `nif`, `genero`, 
 -- --------------------------------------------------------
 
 --
+-- Estrutura da tabela `lectivo`
+--
+
+CREATE TABLE `lectivo` (
+  `id_lectivo` int NOT NULL,
+  `ano` varchar(20) COLLATE utf8mb3_unicode_ci NOT NULL,
+  `estado` enum('Ativo','Bloqueado') COLLATE utf8mb3_unicode_ci NOT NULL,
+  `data_cadastro` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
+
+--
+-- Extraindo dados da tabela `lectivo`
+--
+
+INSERT INTO `lectivo` (`id_lectivo`, `ano`, `estado`, `data_cadastro`) VALUES
+(1, '2026-2027', 'Ativo', '2026-11-17 21:21:29');
+
+-- --------------------------------------------------------
+
+--
+-- Estrutura da tabela `matricula`
+--
+
+CREATE TABLE `matricula` (
+  `id_matricula` int NOT NULL,
+  `id_estudante` int NOT NULL,
+  `id_curso` int NOT NULL,
+  `id_turma` int NOT NULL,
+  `tipo` enum('Nova','Confirmacao') COLLATE utf8mb3_unicode_ci NOT NULL,
+  `nivel` varchar(50) COLLATE utf8mb3_unicode_ci NOT NULL,
+  `id_lectivo` int NOT NULL,
+  `estado` enum('Pendente','Ativo','Cancelado') COLLATE utf8mb3_unicode_ci NOT NULL,
+  `data_matricula` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
+
+--
+-- Extraindo dados da tabela `matricula`
+--
+
+INSERT INTO `matricula` (`id_matricula`, `id_estudante`, `id_curso`, `id_turma`, `tipo`, `nivel`, `id_lectivo`, `estado`, `data_matricula`) VALUES
+(1, 1, 1, 4, 'Nova', '1 ano', 1, 'Pendente', '2026-12-05 20:24:31');
+
+-- --------------------------------------------------------
+
+--
+-- Estrutura da tabela `pagamento`
+--
+
+CREATE TABLE `pagamento` (
+  `id_pagamento` int NOT NULL,
+  `id_estudante` int NOT NULL,
+  `id_matricula` int DEFAULT NULL,
+  `recibo` varchar(50) COLLATE utf8mb3_unicode_ci NOT NULL,
+  `tipo` enum('Propina','Matricula','Outro') COLLATE utf8mb3_unicode_ci NOT NULL,
+  `referencia` varchar(50) CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci DEFAULT NULL,
+  `metodo` enum('TPA','Depósito','Transferência') CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci NOT NULL,
+  `valor` decimal(10,0) NOT NULL,
+  `desc` text COLLATE utf8mb3_unicode_ci NOT NULL,
+  `id_user` int NOT NULL,
+  `data_pagamento` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `estado` enum('Confirmado','Anulado') COLLATE utf8mb3_unicode_ci NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
 -- Estrutura da tabela `turma`
 --
 
@@ -120,10 +215,10 @@ CREATE TABLE `turma` (
 
 INSERT INTO `turma` (`id_turma`, `nome`, `codigo`, `periodo`, `nivel`, `curso`, `limite`) VALUES
 (1, 'TM-B', 'TM-001', 'Manhã', 1, 1, 20),
-(2, 'TM-B', 'TM-001', 'Manhã', 1, 2, 20),
-(3, 'TM-A', 'TM-001', 'Manhã', 2, 2, 60),
-(4, 'TM-A', 'TM-001', 'Tarde', 2, 1, 40),
-(5, 'TM-E', 'TM-001', 'Noite', 5, 1, 70);
+(2, 'TM-B', 'TM-002', 'Manhã', 1, 2, 20),
+(3, 'TM-A', 'TM-003', 'Manhã', 2, 2, 60),
+(4, 'TM-A', 'TM-004', 'Tarde', 2, 1, 40),
+(5, 'TM-E', 'TM-005', 'Noite', 5, 1, 70);
 
 -- --------------------------------------------------------
 
@@ -166,6 +261,13 @@ ALTER TABLE `curso`
   ADD KEY `cordenador` (`coordenador`);
 
 --
+-- Índices para tabela `estudante`
+--
+ALTER TABLE `estudante`
+  ADD PRIMARY KEY (`id_estudante`),
+  ADD KEY `id_user` (`id_user`);
+
+--
 -- Índices para tabela `faculdade`
 --
 ALTER TABLE `faculdade`
@@ -180,6 +282,31 @@ ALTER TABLE `faculdade`
 ALTER TABLE `funcionario`
   ADD PRIMARY KEY (`id_funcionario`),
   ADD KEY `usuario` (`usuario`);
+
+--
+-- Índices para tabela `lectivo`
+--
+ALTER TABLE `lectivo`
+  ADD PRIMARY KEY (`id_lectivo`);
+
+--
+-- Índices para tabela `matricula`
+--
+ALTER TABLE `matricula`
+  ADD PRIMARY KEY (`id_matricula`),
+  ADD KEY `id_curso` (`id_curso`),
+  ADD KEY `id_estudante` (`id_estudante`),
+  ADD KEY `id_lectivo` (`id_lectivo`),
+  ADD KEY `id_turma` (`id_turma`);
+
+--
+-- Índices para tabela `pagamento`
+--
+ALTER TABLE `pagamento`
+  ADD PRIMARY KEY (`id_pagamento`),
+  ADD KEY `id_estudante` (`id_estudante`),
+  ADD KEY `id_matricula` (`id_matricula`),
+  ADD KEY `id_user` (`id_user`);
 
 --
 -- Índices para tabela `turma`
@@ -204,6 +331,12 @@ ALTER TABLE `curso`
   MODIFY `id_curso` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
+-- AUTO_INCREMENT de tabela `estudante`
+--
+ALTER TABLE `estudante`
+  MODIFY `id_estudante` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+
+--
 -- AUTO_INCREMENT de tabela `faculdade`
 --
 ALTER TABLE `faculdade`
@@ -214,6 +347,24 @@ ALTER TABLE `faculdade`
 --
 ALTER TABLE `funcionario`
   MODIFY `id_funcionario` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+
+--
+-- AUTO_INCREMENT de tabela `lectivo`
+--
+ALTER TABLE `lectivo`
+  MODIFY `id_lectivo` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+
+--
+-- AUTO_INCREMENT de tabela `matricula`
+--
+ALTER TABLE `matricula`
+  MODIFY `id_matricula` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+
+--
+-- AUTO_INCREMENT de tabela `pagamento`
+--
+ALTER TABLE `pagamento`
+  MODIFY `id_pagamento` int NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT de tabela `turma`
@@ -238,6 +389,12 @@ ALTER TABLE `curso`
   ADD CONSTRAINT `curso_ibfk_1` FOREIGN KEY (`coordenador`) REFERENCES `funcionario` (`id_funcionario`) ON DELETE CASCADE ON UPDATE CASCADE;
 
 --
+-- Limitadores para a tabela `estudante`
+--
+ALTER TABLE `estudante`
+  ADD CONSTRAINT `estudante_ibfk_1` FOREIGN KEY (`id_user`) REFERENCES `usuario` (`id_user`) ON DELETE CASCADE ON UPDATE CASCADE;
+
+--
 -- Limitadores para a tabela `faculdade`
 --
 ALTER TABLE `faculdade`
@@ -250,6 +407,23 @@ ALTER TABLE `faculdade`
 --
 ALTER TABLE `funcionario`
   ADD CONSTRAINT `funcionario_ibfk_1` FOREIGN KEY (`usuario`) REFERENCES `usuario` (`id_user`) ON DELETE CASCADE ON UPDATE CASCADE;
+
+--
+-- Limitadores para a tabela `matricula`
+--
+ALTER TABLE `matricula`
+  ADD CONSTRAINT `matricula_ibfk_1` FOREIGN KEY (`id_curso`) REFERENCES `curso` (`id_curso`) ON DELETE CASCADE ON UPDATE CASCADE,
+  ADD CONSTRAINT `matricula_ibfk_2` FOREIGN KEY (`id_estudante`) REFERENCES `estudante` (`id_estudante`) ON DELETE CASCADE ON UPDATE CASCADE,
+  ADD CONSTRAINT `matricula_ibfk_3` FOREIGN KEY (`id_lectivo`) REFERENCES `lectivo` (`id_lectivo`) ON DELETE CASCADE ON UPDATE CASCADE,
+  ADD CONSTRAINT `matricula_ibfk_4` FOREIGN KEY (`id_turma`) REFERENCES `turma` (`id_turma`) ON DELETE CASCADE ON UPDATE CASCADE;
+
+--
+-- Limitadores para a tabela `pagamento`
+--
+ALTER TABLE `pagamento`
+  ADD CONSTRAINT `pagamento_ibfk_1` FOREIGN KEY (`id_estudante`) REFERENCES `estudante` (`id_estudante`) ON DELETE CASCADE ON UPDATE CASCADE,
+  ADD CONSTRAINT `pagamento_ibfk_2` FOREIGN KEY (`id_matricula`) REFERENCES `matricula` (`id_matricula`) ON DELETE CASCADE ON UPDATE CASCADE,
+  ADD CONSTRAINT `pagamento_ibfk_3` FOREIGN KEY (`id_user`) REFERENCES `usuario` (`id_user`) ON DELETE CASCADE ON UPDATE CASCADE;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;

@@ -7,7 +7,7 @@
         {
             try {
 
-                $sql = "SELECT MAX(id_curso) as max_id FROM turma";
+                $sql = "SELECT MAX(id_turma) as max_id FROM turma";
                 $stmt = Connect::getConn()->query($sql);
                 $stmt->execute();
                 $res = $stmt->fetch(PDO::FETCH_ASSOC);

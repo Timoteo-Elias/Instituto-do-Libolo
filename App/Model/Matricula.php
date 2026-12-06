@@ -11,39 +11,39 @@
         private int $id_lectivo;
         private string $estado;
 
-        public function getId_matricula():int
+        public function getMatricula():int
         {
             return $this->id_matricula;
         }
 
-        public function setId_matricula(int $id_matricula):void
+        public function setMatricula(int $id_matricula):void
         {
             $this->id_matricula = $id_matricula;
         }
-        public function getId_estudante():int
+        public function getEstudante():int
         {
             return $this->id_estudante;
         }
 
-        public function setId_estudante(int $id_estudante):void
+        public function setEstudante(int $id_estudante):void
         {
             $this->id_estudante = $id_estudante;
         }
-        public function getId_curso():int
+        public function getCurso():int
         {
             return $this->id_curso;
         }
 
-        public function setId_curso(int $id_curso):void
+        public function setCurso(int $id_curso):void
         {
             $this->id_curso = $id_curso;
         }
-        public function getId_turma():int
+        public function getTurma():int
         {
             return $this->id_turma;
         }
 
-        public function setId_turma(int $id_turma):void
+        public function setTurma(int $id_turma):void
         {
             $this->id_turma = $id_turma;
         }
@@ -65,16 +65,16 @@
         {
             $this->nivel = $nivel;
         }
-        public function getId_lectivo():int
+        public function getLectivo():int
         {
             return $this->id_lectivo;
         }
 
-        public function setId_lectivo(int $id_lectivo):void
+        public function setLectivo(int $id_lectivo):void
         {
             $this->id_lectivo = $id_lectivo;
         }
-        public function getEstado():int
+        public function getEstado():string
         {
             return $this->estado;
         }

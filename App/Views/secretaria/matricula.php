@@ -110,6 +110,8 @@
                                 <th scope="col">Turma</th>
                                 <th scope="col">Tipo de Matricula</th>
                                 <th scope="col">Nivel</th>
+                                <th scope="col">Ano Lectivo</th>
+                                <th scope="col">Estado</th>
                                 <th scope="col">Ações</th>
                             </tr>
                         </thead>
@@ -121,7 +123,15 @@
                                 <td><?= htmlspecialchars($trim['turma'])?></td>
                                 <td><?= htmlspecialchars($trim['tipo'])?></td>
                                 <td><?= htmlspecialchars($trim['nivel'])?></td>
-                                <td><?= htmlspecialchars($trim['lectivo'])?></td>
+                                <td><?= htmlspecialchars($trim['ano_lectivo'])?></td>
+                                <td><?php if ($trim['estado_matricula'] === 'Ativo') { ?>
+                                        <span class="badge bg-success"><?= htmlspecialchars($trim['estado_matricula']) ?></span>
+                                    <?php } else if ($trim['estado_matricula'] === 'Pendente') { ?>
+                                        <span class="badge bg-warning"><?= htmlspecialchars($trim['estado_matricula']) ?></span>
+                                    <?php } else { ?>
+                                        <span class="badge bg-danger"><?= htmlspecialchars($trim['estado_matricula']) ?></span>
+                                    <?php } ?>
+                                </td>
                                 <td>
                                     <button class="btn btn-sm btn-outline-primary"><i class="bi bi-pencil"></i></button>
                                     <button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>

@@ -66,7 +66,7 @@
             }elseif($_SESSION['usuario_logged']['perfil'] == 'contabilidade'){  
         ?>
             <li><a href="index.php"><i class="bi bi-house-fill"></i> Dashboard</a></li>
-            <li><a href=""><i class="bi bi-cash"></i> Pagamentos</a></li>
+            <li><a href="pagamentos.php"><i class="bi bi-cash"></i> Pagamentos</a></li>
             <li><a href=""><i class="bi bi-mortarboard-fill"></i> Receita</a></li>
             <li><a href=""><i class="bi bi-person-badge-fill"></i> Despesas</a></li>
             <li><a href=""><i class="bi bi-people-fill"></i> Contas a Receber</a></li>

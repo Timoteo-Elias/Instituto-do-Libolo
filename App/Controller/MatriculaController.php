@@ -12,6 +12,25 @@
             $this->matriculaDao = $matriculaDao;
         }
 
+        public function insert(int $estudante, int $curso, string $turma, string $tipo, string $nivel, int $lectivo, string $estado = 'Pendente') {
+
+            try {
+                $matricula = new Matricula();
+                $matricula->setEstudante($estudante);
+                $matricula->setCurso($curso);
+                $matricula->setTurma($turma);
+                $matricula->setTipo($tipo);
+                $matricula->setNivel($nivel);
+                $matricula->setLectivo($lectivo);
+                $matricula->setEstado($estado);
+
+            } catch (Exception $e) {
+                $_SESSION['erro'] = "Erro ao cadastrar matricula: " . htmlspecialchars($e->getMessage());
+                return false;
+            }
+            return $this->matriculaDao->create($matricula);
+        }
+
         public function index() {
             return $this->matriculaDao->read();
         }

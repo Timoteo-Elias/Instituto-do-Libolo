@@ -39,7 +39,7 @@
                         <div class="card-body">
                             <form action="../../CPU/CPU_Matricula.php" method="POST" enctype="multipart/form-data" >
                                 <div class="row mb-3">
-                                   <div class="col-md-6 mb-2">
+                                    <div class="col-md-6 mb-2">
                                         <label class="form-label fw-bold">Estudante *</label>
                                         <select name="estudante" class="form-select" required>
                                             <option value="">Selecione Estudante</option>
@@ -62,7 +62,7 @@
                                         <select name="turma" class="form-select" required>
                                             <option value="">Selecione a turma</option>
                                             <?php foreach ($turmas as $turma): ?>
-                                                <option value="<?= $turma['id_turma'] ?>"><?= $turma['nome'] ?></option>
+                                                <option value="<?= $turma['id_turma'] ?>"><?= $turma['nome'] ?> <?= $turma['periodo'] ?></option>
                                             <?php endforeach; ?>
                                         </select>
                                     </div>
@@ -80,6 +80,7 @@
                                             <option value="">Selecione o nível</option>
                                             <option value="1 ano">1º Ano</option>
                                             <option value="2 ano">2º Ano</option>
+
                                             <option value="3 ano">3º Ano</option>
                                             <option value="4 ano">4º Ano</option>
                                             <option value="5 ano">5º Ano</option>
@@ -88,7 +89,7 @@
                                     <div class="col-md-3 mb-2">
                                         <label class="form-label fw-bold">Ano Lectivo*</label>
                                         <select name="lectivo" class="form-select" required>
-                                            <option value="">Selecione o ano lectivo</option>
+                                            <option value=""></option>
                                             <?php foreach ($lectivos as $lectivo): ?>
                                                 <option value="<?= $lectivo['id_lectivo'] ?>"><?= $lectivo['ano'] ?></option>
                                             <?php endforeach; ?>
@@ -96,7 +97,7 @@
                                     </div>
                                 </div>
                                 <div class="d-flex justify-content-end gap-2">
-                                    <button type="submit" name="" class="btn btn-sm btn-success"> Matricular</button>
+                                    <button type="submit" name="add-matricula" class="btn btn-sm btn-success"> Matricular</button>
                                 </div>
                             </form>
                         </div>
