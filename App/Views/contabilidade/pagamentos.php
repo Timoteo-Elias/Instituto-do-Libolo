@@ -1,6 +1,14 @@
 <?php
     include_once(__DIR__ . '/../resource/auth.php');
-    
+    require_once __DIR__ . '/../../Controller/PagamentoController.php';
+    require_once __DIR__ . '/../../Model/DAO/PagamentoDao.php';
+    require_once __DIR__ . '/../../Model/Pagamento.php';
+
+
+    $pagamentoDao = new PagamentoDao(); 
+    $pagamentoController = new PagamentoController($pagamentoDao);
+    $pagamento = $pagamentoController->index();
+
     if (session_status() === PHP_SESSION_NONE) {
         session_start();
     }
@@ -30,7 +38,7 @@
                             <h5 style="font-size:20px" class="text-white fw-bolder mt-2 mb-0 pb-0">Pagamentos</h5>
                         </div>
                         <div class="">
-                            <a class="btn btn-primary" href="#"><i class="bi bi-plus">Novo Pagamento</i></a>
+                            <a class="btn btn-primary" href="novo_pagamento.php"><i class="bi bi-plus">Novo Pagamento</i></a>
                         </div>
                     </div>
                 </div>
@@ -40,7 +48,7 @@
                             <div class="row mb-3">
                                 <div class="col-md-4 mb-2">
                                     <label class="form-label fw-bold">Estudante *</label>
-                                    <input type="search" name="estudade" id="input" class="form-control" placeholder="Nome ou Nº de Processo" required="required" title="">        
+                                    <input type="search" name="estudante" id="input" class="form-control" placeholder="Nome ou Nº de Processo" required="required" title="">        
                                 </div>
                                 <div class="col-md-2 mb-2">
                                     <label class="form-label fw-bold">Tipo de Pagamento*</label>
@@ -53,7 +61,7 @@
                                 </div>
                                 <div class="col-md-3 mb-2">
                                     <label class="form-label fw-bold">Referência*</label>
-                                    <select name="curso" class="form-select" required>
+                                    <select name="referencia" class="form-select" required>
                                         <option value="Todos">Mês</option>
                                         <option value="Matricula">Matrícula</option>
                                         <option value="Propina">Propína</option>
@@ -99,17 +107,22 @@
                                                 </tr>
                                             </thead>
                                             <tbody>
+                                                <?php foreach($pagamento as $trim): ?>
                                                 <tr>
-                                                    <td></td>
-                                                    <td></td>
-                                                    <td></td>
-                                                    <td></td> 
-                                                    <td></td> 
-                                                    <td></td> 
-                                                    <td></td> 
-                                                    <td></td> 
-                                                    <td></td> 
+                                                    <td><?= htmlspecialchars($trim['id_pagamento'])?></td>
+                                                    <td><?= htmlspecialchars($trim['tipo'])?></td>
+                                                    <td><?= htmlspecialchars($trim['referencia'])?></td>
+                                                    <td><?= htmlspecialchars($trim['valor'])?></td> 
+                                                    <td><?= htmlspecialchars($trim['data_pagamento'])?></td> 
+                                                    <td><?= htmlspecialchars($trim['metodo'])?></td> 
+                                                    <td><?= htmlspecialchars($trim['recibo'])?></td> 
+                                                    <td><?= htmlspecialchars($trim['estado'])?></td> 
+                                                    <td>
+                                                        <a href="" class="btn btn-sm btn-primary"><i class="bi bi-eyes-fill"></i></a>
+                                                        <a href="" class="btn btn-sm btn-dark"><i class="bi bi-print-fill"></i></a>
+                                                    </td> 
                                                 </tr>
+                                                <?php endforeach; ?>
                                             </tbody>
                                         </table>
                                         <div class="d-flex justify-content-between mt-3">
