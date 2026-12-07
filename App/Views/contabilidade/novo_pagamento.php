@@ -18,6 +18,9 @@
     if (!empty($pesquisa)) {
         $estudantes = $pagamentoController->getEstudante($pesquisa);
     }
+
+    $idUsuario   = $_SESSION['usuario_logged']['id'] ?? null;
+    $nomeUsuario = $_SESSION['usuario_logged']['nome'] ?? 'Operador Indefinido';
 ?>
 
 <!DOCTYPE html>
@@ -88,9 +91,9 @@
                                     <div class="col-md-3 mb-3">
                                         <label class="form-label fw-bold">Tipo de Pagamento</label>
                                         <select name="estado" class="form-select" required>
-                                            <option value="Todos">Todos</option>
-                                            <option value="Pago">Pago</option>
-                                            <option value="Pendente">Pendente</option>
+                                            <option value="Propina">Propína</option>
+                                            <option value="Matricula">Matrícula</option>
+                                            <option value="Outro">Outro</option>
                                         </select>
                                     </div>
                                     <div class="col-md-3 mb-3">
@@ -100,41 +103,29 @@
                                     <div class="col-md-3 mb-3">
                                         <label class="form-label fw-bold">Método de Pagamento</label>
                                         <select name="estado" class="form-select" required>
-                                            <option value="Todos">Todos</option>
-                                            <option value="Pago">Pago</option>
-                                            <option value="Pendente">Pendente</option>
+                                            <option value="TPA">TPA</option>
+                                            <option value="Deposito">Deposito</option>
+                                            <option value="Transferencia">Transferência</option>
                                         </select>
                                     </div>
                                     <div class="col-md-3 mb-3">
                                         <label class="form-label fw-bold">Valor a Pagar</label>
-                                        <select name="estado" class="form-select" required>
-                                            <option value="Todos">Todos</option>
-                                            <option value="Pago">Pago</option>
-                                            <option value="Pendente">Pendente</option>
-                                        </select>
+                                        <input type="number" name="valor" class="form-control " value="" step="0.01" min="1">
                                     </div>
                                     <div class="col-md-6 mb-3">
                                         <label class="form-label fw-bold">Descrição</label>
-                                        <select name="estado" class="form-select" required>
-                                            <option value="Todos">Todos</option>
-                                            <option value="Pago">Pago</option>
-                                            <option value="Pendente">Pendente</option>
-                                        </select>
+                                        <input type="text" name="descricao" class="form-control " value="">
                                     </div>
                                     <div class="col-md-3 mb-3">
                                         <label class="form-label fw-bold">Responsável</label>
-                                        <select name="estado" class="form-select" required>
-                                            <option value="Todos">Todos</option>
-                                            <option value="Pago">Pago</option>
-                                            <option value="Pendente">Pendente</option>
-                                        </select>
+                                        <input type="text" class="form-control" value="<?= htmlspecialchars($nomeUsuario) ?>" readonly disabled>
+                                        <input type="hidden" name="usuario" value="<?= $idUsuario ?>">
                                     </div>
                                     <div class="col-md-3 mb-3">
                                         <label class="form-label fw-bold">Estado</label>
                                         <select name="estado" class="form-select" required>
-                                            <option value="Todos">Todos</option>
-                                            <option value="Pago">Pago</option>
-                                            <option value="Pendente">Pendente</option>
+                                            <option value="Confirmado">Confirmado</option>
+                                            <option value="Anulado">Anulado</option>
                                         </select>
                                     </div>
                                     <div class="col-md-2 mb-2 d-flex align-items-end">

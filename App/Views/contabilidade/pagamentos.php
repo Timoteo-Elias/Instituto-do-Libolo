@@ -12,6 +12,9 @@
     if (session_status() === PHP_SESSION_NONE) {
         session_start();
     }
+
+    $idUsuario   = $_SESSION['usuario_logged']['id'] ?? null;
+    $nomeUsuario = $_SESSION['usuario_logged']['nome'] ?? 'Operador Indefinido';
 ?>
 <!DOCTYPE html>
 <html lang="en">
