@@ -49,5 +49,23 @@
             }
         }
 
+        public function getuser(){
+            $sql = "SELECT e.nome, e.processo, e.email, e.telefone, u.perfil, u.foto
+                    FROM estudante e INNER JOIN usuario u ON e.id_estudante = u.id_user 
+                    WHERE u.perfil = 'Estudante'";
+            $res = Connect::getConn()->query($sql);
+            return $res->fetchAll(PDO::FETCH_ASSOC);
+        }
+
+        public function getaluno($pesquisar = ''){
+            $sql = "SELECT e.id_estudante, e.nome, e.processo, e.id_user, e.email, m.estado
+                    FROM matricula m  INNER JOIN estudante e ON m.id_estudante = e.id_estudante
+                    WHERE m.estado = 'Ativo' AND e.id_user IS NULL AND (e.nome LIKE :pesquisar OR e.processo LIKE :pesquisar)";
+            $stmt = Connect::getConn()->prepare($sql);
+            $stmt->bindValue(':pesquisar', '%' . $pesquisar . '%');
+            $stmt->execute();
+            return $stmt->fetchAll(PDO::FETCH_ASSOC);
+        }
+
         
     }

@@ -12,10 +12,29 @@
     $pagamentoController = new PagamentoController($pagamentoDao);
 
 
-    if (isset($_GET['pesquisa']) && trim($_GET['pesquisa']) !== '') {
-        $pagamentoController->getEstudante(trim($_GET['pesquisa']));
-        header("Location: ../Views/contabilidade/novo_pagamento.php");
-        exit;
+    if (isset($_POST['pagar'])) {
+        $salvou = $pagamentocontroller->insert(
+            trim($_POST['estudante'] ?? ''),
+            trim($_POST['matricula'] ?? ''),
+            trim($_POST['recibo'] ?? ''),
+            trim($_POST['tipo_pagamento'] ?? ''),
+            trim($_POST['referencia'] ?? ''),
+            trim($_POST['metodo'] ?? ''),
+            trim($_POST['valor'] ?? ''),
+            trim($_POST['descricao'] ?? ''),
+            trim($_POST['usuario'] ?? '')
+        );
+
+        if ($salvou) {
+            $_SESSION['sucesso'] = "Pagamento processado com sucesso!";
+        } else {
+            if(empty($_SESSION['erro'])) {
+                $_SESSION['erro'] = "Não foi possível realizar o pagamento. Verifique os dados digitados.";
+            }
+        }
+        header("Location: ../Views/contabilidade/pagamentos.php");
+        exit();
     }
+
   
 

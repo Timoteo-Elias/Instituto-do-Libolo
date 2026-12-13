@@ -36,4 +36,12 @@
             }
         }
 
+        public function getUser() {
+            return $this->estudanteDao->getuser();
+        }
+
+        public function getAluno($pesquisar = '') {
+            return $this->estudanteDao->getaluno($pesquisar);
+        }
+
     }

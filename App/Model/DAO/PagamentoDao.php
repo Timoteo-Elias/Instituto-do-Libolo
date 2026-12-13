@@ -3,6 +3,22 @@
     use Model\Pagamento;
 
     class PagamentoDao{
+        public static function getCod() : string
+        {
+            try {
+
+                $sql = "SELECT MAX(id_pagamento) as max_id FROM pagamento";
+                $stmt = Connect::getConn()->query($sql);
+                $stmt->execute();
+                $res = $stmt->fetch(PDO::FETCH_ASSOC);
+
+                $next = ($res['max_id'] ?? 0) + 1;
+                return 'Rec-N-' . str_pad($next, 4, '0', STR_PAD_LEFT);
+            } catch (PDOException $e){
+                return 'Rec-N-' . '0001';
+            }
+        }
+
         public function read(){
             $sql = "SELECT * FROM pagamento";
             $res = Connect::getConn()->query($sql);

@@ -61,7 +61,7 @@
                     <div class="mt-3 ">
                         <div class="card bg-white p-3">
                             <?php if (!empty($pesquisa) && !empty($estudantes)): ?>
-                            <form action="" method="Post">
+                            <form action="../../CPU/CPU_Pagamento.php" method="Post">
                                 <div class="row mb-3">
                                     <div class="col-md-6 mb-3">
                                         <label class="form-label fw-bold">Estudante*</label>
@@ -75,7 +75,7 @@
                                     </div>
                                     <div class="col-md-4 mb-3">
                                         <label class="form-label fw-bold">Matricula</label>
-                                        <select name="curso" class="form-select" required>
+                                        <select name="matricula" class="form-select" required>
                                             <option value="">Não</option>
                                             <?php foreach ($estudantes as $estudante): ?>
                                                 <option value="<?= htmlspecialchars($estudante['id_matricula']) ?>">
@@ -86,11 +86,11 @@
                                     </div>
                                     <div class="col-md-2 mb-3">
                                         <label class="form-label fw-bold">Nº de Recibo</label>
-                                        <input type="text" name="processo" class="form-control " value="" readonly>
+                                        <input type="text" name="recibo" class="form-control " value="<?=PagamentoDao::getCod()?>" readonly>
                                     </div>
                                     <div class="col-md-3 mb-3">
                                         <label class="form-label fw-bold">Tipo de Pagamento</label>
-                                        <select name="estado" class="form-select" required>
+                                        <select name="tipo_pagamento" class="form-select" required>
                                             <option value="Propina">Propína</option>
                                             <option value="Matricula">Matrícula</option>
                                             <option value="Outro">Outro</option>
@@ -98,11 +98,11 @@
                                     </div>
                                     <div class="col-md-3 mb-3">
                                         <label class="form-label fw-bold">Referência de Pagamento</label>
-                                        <input type="text" name="processo" class="form-control " value="">
+                                        <input type="text" name="referencia" class="form-control " value="">
                                     </div>
                                     <div class="col-md-3 mb-3">
                                         <label class="form-label fw-bold">Método de Pagamento</label>
-                                        <select name="estado" class="form-select" required>
+                                        <select name="metodo" class="form-select" required>
                                             <option value="TPA">TPA</option>
                                             <option value="Deposito">Deposito</option>
                                             <option value="Transferencia">Transferência</option>
@@ -128,11 +128,10 @@
                                             <option value="Anulado">Anulado</option>
                                         </select>
                                     </div>
-                                    <div class="col-md-2 mb-2 d-flex align-items-end">
-                                        <button type="submit" name="pagar" class="btn  btn-primary mt-4"> 
-                                            Processar Pagamento
-                                        </button>
-                                    </div>
+                                    <button type="submit" name="pagar" class="btn  btn-primary btn-sm mt-4 w-25 hover-scale"> 
+                                        Processar Pagamento
+                                    </button>
+                                    
                                 </div>
                             </form>
                             <?php else: ?>

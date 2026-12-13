@@ -36,7 +36,7 @@
             <li><a href="index.php"><i class="bi bi-house-fill"></i> Dashboard</a></li>
             <li><a href="curso.php"><i class="bi bi-building-fill"></i> Cursos</a></li>
             <li><a href="turma.php"><i class="bi bi-book-fill"></i> Turmas</a></li>
-            <li><a href=""><i class="bi bi-people-fill"></i> Estudantes</a></li>
+            <li><a href="estudantes.php"><i class="bi bi-people-fill"></i> Estudantes</a></li>
             <li><a href=""><i class="bi bi-person-badge-fill"></i> Professores</a></li>
             <li><a href=""><i class="bi bi-file-earmark-text-fill"></i> Matrículas</a></li>
             <li><a href=""><i class="bi bi-building-fill"></i> Horários</a></li>
